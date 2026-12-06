@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: app
+    volumes:
+      - server-db:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+volumes:
+  server-db:
+    # Real name becomes: my-important-server-v0.23_server-db

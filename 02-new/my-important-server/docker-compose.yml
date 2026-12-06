@@ -1,0 +1,16 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: app
+    volumes:
+      - server-db:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+volumes:
+  server-db:
+    external: true      # created manually: docker volume create server-db
+    # Alternative without "external": pin the name so the directory never matters
+    # name: server-db
